@@ -17,7 +17,7 @@ case $SELECTION in
         fi;;
     *"󰍃 Log out"*)
         if confirm_action "Log out"; then
-            swaymsg exit
+            niri msg action quit --skip-confirmation
         fi;;
     *" Reboot"*)
         if confirm_action "Reboot"; then
