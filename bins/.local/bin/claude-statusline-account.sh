@@ -4,9 +4,13 @@
 set -euo pipefail
 cat >/dev/null # drain stdin JSON, unused
 
+# Claude Code scrubs CLAUDE_CODE_OAUTH_TOKEN from its subprocesses' environment,
+# so read it from the environment the claude process was started with.
+token=$(tr '\0' '\n' <"/proc/$CLAUDE_PID/environ" | sed -n 's/^CLAUDE_CODE_OAUTH_TOKEN=//p')
+
 for n in 1 2 3 4; do
     var="CLAUDE_CODE_OAUTH_TOKEN_$n"
-    if [[ "${CLAUDE_CODE_OAUTH_TOKEN:-}" == "${!var:-unset}" ]]; then
+    if [[ "$token" == "${!var:-unset}" ]]; then
         echo "c$n"
         exit
     fi
