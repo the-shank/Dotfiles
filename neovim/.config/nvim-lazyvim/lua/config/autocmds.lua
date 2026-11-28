@@ -137,3 +137,52 @@ vim.api.nvim_create_autocmd("ColorScheme", {
   pattern = "*",
   callback = set_cursorline_underline,
 })
+
+-- open path:line, path:line:col, or path:start-end (with range highlight)
+local range_ns = vim.api.nvim_create_namespace("file_line_range")
+
+vim.api.nvim_create_autocmd("BufNewFile", {
+  group = augroup("open_file_line_range"),
+  nested = true,
+  callback = function(ev)
+    local name = vim.api.nvim_buf_get_name(ev.buf)
+    local path, s, e = name:match("^(.+):(%d+)%-(%d+)$")
+    local col
+    if not path then
+      path, s, col = name:match("^(.+):(%d+):(%d+)$")
+    end
+    if not path then
+      path, s = name:match("^(.+):(%d+)$")
+    end
+    if not path or vim.fn.filereadable(path) ~= 1 then
+      return
+    end
+
+    vim.cmd("keepalt edit " .. vim.fn.fnameescape(path))
+    vim.cmd.bwipeout({ count = ev.buf, bang = true })
+
+    local buf = vim.api.nvim_get_current_buf()
+    local max_line = vim.api.nvim_buf_line_count(buf)
+    local start_line = math.min(tonumber(s), max_line)
+    local end_line = e and math.min(tonumber(e), max_line)
+
+    vim.api.nvim_buf_clear_namespace(buf, range_ns, 0, -1)
+    vim.api.nvim_win_set_cursor(0, { start_line, col and (tonumber(col) - 1) or 0 })
+
+    if end_line then
+      vim.cmd(string.format("silent! %d,%dfoldopen!", start_line, end_line))
+      for l = start_line - 1, end_line - 1 do
+        vim.api.nvim_buf_set_extmark(buf, range_ns, l, 0, { line_hl_group = "Visual" })
+      end
+      vim.keymap.set("n", "<Esc>", function()
+        vim.api.nvim_buf_clear_namespace(buf, range_ns, 0, -1)
+        vim.keymap.del("n", "<Esc>", { buffer = buf })
+        vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<Esc>", true, false, true), "m", false)
+      end, { buffer = buf, desc = "Clear file line-range highlight" })
+    else
+      vim.cmd("normal! zv")
+    end
+
+    vim.cmd("normal! zz")
+  end,
+})
