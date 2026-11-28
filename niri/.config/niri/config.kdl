@@ -21,6 +21,9 @@ environment {
 // Find the full list of options on the wiki:
 // https://yalter.github.io/niri/Configuration:-Input
 input {
+    // Let logind handle the power key so it uses HandlePowerKey=suspend-then-hibernate.
+    disable-power-key-handling
+
     keyboard {
         repeat-delay 250
         repeat-rate 50
