@@ -10,8 +10,6 @@
   "effortLevel": "high",
   "tui": "default",
   "theme": "auto",
-  "inputNeededNotifEnabled": true,
-  "agentPushNotifEnabled": true,
   "permissions": {
     "allow": [
       "Bash(latexmk:*)",
