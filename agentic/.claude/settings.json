@@ -10,7 +10,7 @@
   "model": "opus",
   "statusLine": {
     "type": "command",
-    "command": "/home/shank/.local/bin/claude-statusline-configdir.sh"
+    "command": "/home/shank/.local/bin/claude-statusline-account.sh"
   },
   "enabledPlugins": {
     "rust-analyzer-lsp@claude-plugins-official": true

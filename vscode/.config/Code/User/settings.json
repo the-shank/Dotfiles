@@ -394,9 +394,6 @@
   "chat.disableAIFeatures": true,
   "claudeCode.preferredLocation": "panel",
   "claudeCode.hideOnboarding": true,
-  "claudeCode.environmentVariables": [
-    { "name": "CLAUDE_CONFIG_DIR", "value": "/home/shank/.claude2" }
-  ],
   "chat.fontSize": 14,
   "catppuccin.boldKeywords": false,
   "catppuccin.italicComments": false,
