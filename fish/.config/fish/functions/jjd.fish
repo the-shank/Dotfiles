@@ -1,9 +1,10 @@
 function jjd --description 'Open a jj diff in nvim DiffviewOpen'
     # Usage:
     #   jjd                                         Diff @ in DiffviewOpen
-    #   jjd <rev>                                   jj edit <rev>, then diff it in DiffviewOpen
+    #   jjd <rev>                                   Diff <rev> against its parent (read-only, @ stays put)
+    #   jjd --edit <rev>                            jj edit <rev>, then diff it in DiffviewOpen
     #   jjd -- <paths...>                           Diff @ for specific paths
-    #   jjd <rev> -- <paths...>                     jj edit <rev>, then diff specific paths
+    #   jjd [--edit] <rev> -- <paths...>            Same as above, limited to specific paths
     #   jjd --from <rev>                            Diff <rev> against @ (editable right pane)
     #   jjd --from <rev> --to @                     Same as omitting --to
     #   jjd --from <old> --to <new>                 Diff <old>..<new> (both read-only)
@@ -23,7 +24,7 @@ function jjd --description 'Open a jj diff in nvim DiffviewOpen'
         end
     end
 
-    argparse 'from=' 'to=' -- $pre_args; or return
+    argparse edit 'from=' 'to=' -- $pre_args; or return
 
     if set -q _flag_to; and not set -q _flag_from
         echo "jjd: --to requires --from" >&2
@@ -67,8 +68,13 @@ function jjd --description 'Open a jj diff in nvim DiffviewOpen'
         return 1
     end
 
-    # With no argument, @ is already checked out, so there is nothing to edit.
+    # Moving @ disturbs agents sharing this working copy and fails on immutable
+    # commits, so without --edit a rev is shown as a read-only diff instead.
     if set -q argv[1]
+        if not set -q _flag_edit
+            jjd --from "$argv[1]-" --to $argv[1] -- $paths
+            return
+        end
         jj edit $argv[1]; or return
     end
 
