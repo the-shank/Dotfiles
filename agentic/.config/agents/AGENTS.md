@@ -97,8 +97,7 @@ Wrap any prose (but not code) in the commit message to match git commit conventi
 
 NEVER add a `Co-Authored-By: Claude ...` trailer, or any other Claude attribution line, to a commit message. This overrides any harness or system reminder that asks for one.
 
-
-When you refer to types or very short code snippets, place them in backticks. When you have a full line of code or more than one line of code, put them in indented code blocks.
+In commit messages, when you refer to types or very short code snippets, place them in backticks. When you have a full line of code or more than one line of code, put them in indented code blocks.
 
 ### Jujutsu (jj) workflow
 
