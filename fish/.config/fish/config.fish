@@ -112,7 +112,7 @@ set -g theme_nerd_fonts yes
 
 # Not `fish_config theme save`: a theme saved to universal variables stays on
 # one variant, while `choose` follows the terminal's light/dark background.
-fish_config theme choose token-ultra
+fish_config theme choose gruvbox-token
 
 if type -q bat
     abbr -a -g cat "bat --paging=never"
