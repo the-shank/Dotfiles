@@ -167,22 +167,22 @@ mkdir -p "$STYLE_DIR"
 if [ -d "$STYLE_DIR" ]; then
   cat <<EOF >"$FILE"
 .window_main {
-    background: #282828;
-    background-color: #282828;
-    color: #ebdbb2;
+    background: #1d2021;
+    background-color: #1d2021;
+    color: #e2cca9;
     opacity: 1;
     border-color: transparent;
 }
 .break_screen_root {
-    background: #282828;
-    background-color: #282828;
+    background: #1d2021;
+    background-color: #1d2021;
 }
 .break_screen_root * {
     background-color: transparent;
 }
 .lbl_message {
     font-size: 22pt;
-    color: #ebdbb2;
+    color: #e2cca9;
     font-weight: bold;
 }
 .lbl_count {
@@ -191,21 +191,21 @@ if [ -d "$STYLE_DIR" ]; then
 }
 .lbl_widget {
     font-size: 10pt;
-    color: #ebdbb2;
+    color: #e2cca9;
 }
 .btn_skip, .btn_postpone {
-    color: #ebdbb2;
+    color: #e2cca9;
     font-size: 10pt;
     border-radius: 25px;
     padding: 10px 25px;
-    border-color: #ebdbb2;
+    border-color: #e2cca9;
     background: transparent;
     border-width: 2px;
 }
 .btn_skip:hover, .btn_postpone:hover {
-    background: #ebdbb2;
-    background-color: #ebdbb2;
-    color: #282828;
+    background: #e2cca9;
+    background-color: #e2cca9;
+    color: #1d2021;
 }
 .toolbar { background: transparent; background-color: transparent; opacity: 1; border-color: transparent; }
 .btn_menu { background: rgba(255, 255, 255, 0.1); color: inherit; }
