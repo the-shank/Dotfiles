@@ -40,6 +40,6 @@ function fish_prompt --description 'Write out the prompt'
 
     # echo -s (prompt_login) ' ' $cwd_color (prompt_pwd) $vcs_color (fish_vcs_prompt) $normal ' ' $prompt_status
     # echo -s $time_color '(' $current_time ') ' $normal (prompt_login) ' ' $cwd_color (prompt_pwd) $vcs_color (fish_vcs_prompt) $normal ' ' $prompt_status
-    echo -s (prompt_login) ' ' $cwd_color (prompt_pwd) $vcs_color (fish_vcs_prompt) $normal ' ' $prompt_status $time_color ' (' $current_time ')' $normal
+    echo -s (prompt_login) ' ' $cwd_color (prompt_pwd) $vcs_color (fish_jj_prompt; or fish_git_prompt) $normal ' ' $prompt_status $time_color ' (' $current_time ')' $normal
     echo -n -s $nix_prompt $status_color $suffix ' ' $normal
 end
