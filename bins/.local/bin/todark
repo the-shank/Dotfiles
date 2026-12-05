@@ -22,25 +22,6 @@ set -o pipefail
 FILE=$HOME/dotfiles/neovim/.config/nvim-lazyvim/lua/config/options.lua
 sed -i -e 's/vim.opt.background = ".*"/vim.opt.background = "dark"/' $FILE
 sed -i -e 's/vim.g.everforest_background = ".*"/vim.g.everforest_background = "hard"/' $FILE
-sed -i -e 's/vim.g.gruvbox_material_inlay_hints_background = "dimmed"/vim.g.gruvbox_material_inlay_hints_background = "none"/' $FILE
-sed -i -e 's/vim.g.gruvbox_material_background = "medium"/vim.g.gruvbox_material_background = "hard"/' $FILE
-FILE=$HOME/dotfiles/neovim/.config/nvim-lazyvim/lua/plugins/theme.lua
-# catppuccin
-sed -i -e 's/catppuccin-latte/catppuccin-macchiato/' $FILE
-sed -i -e 's/catppuccin-frappe/catppuccin-macchiato/' $FILE
-sed -i -e 's/catppuccin-macchiato/catppuccin-macchiato/' $FILE
-sed -i -e 's/catppuccin-mocha/catppuccin-macchiato/' $FILE
-# tokyonight
-sed -i -e 's/tokyonight-day/tokyonight-storm/' $FILE
-sed -i -e 's/tokyonight-storm/tokyonight-storm/' $FILE
-sed -i -e 's/tokyonight-moon/tokyonight-storm/' $FILE
-sed -i -e 's/tokyonight-night/tokyonight-storm/' $FILE
-# FILE=$HOME/dotfiles/neovim/.local/share/nvim-lazyvim/lazy/everforest/autoload/everforest.vim
-# sed -i -e "s|'bg0':        \['#1B1F22'|'bg0':        ['#272E33'|" $FILE
-# sed -i -e "s|'bg0':        \['#21282c'|'bg0':        ['#272E33'|" $FILE
-# sed -i -e "s|'bg0':        \['#1f262a'|'bg0':        ['#272E33'|" $FILE
-# sed -i -e "s|'bg0':        \['#1E2326'|'bg0':        ['#272E33'|" $FILE
-# sed -i -e "s|'bg0':        \['#232a2e'|'bg0':        ['#272E33'|" $FILE
 
 # gtk theme
 # ref: https://felix-kling.de/blog/2021/linux-toggle-dark-mode.html

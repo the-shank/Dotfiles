@@ -1,14 +1,15 @@
--- Configure the LazyVim colorscheme (rewritten by the to* theme scripts)
+-- Configure the LazyVim colorscheme. todark/tolight only rewrite
+-- vim.opt.background in options.lua; the colorscheme follows it.
 return {
   "LazyVim/LazyVim",
   opts = {
     -- colorscheme = "catppuccin-macchiato",
     -- colorscheme = "everforest",
-    -- colorscheme = "gruvbox-material",
     -- colorscheme = "zenbones",
     -- colorscheme = "melange",
     -- colorscheme = "tokyonight-day",
-    -- token-ultra picks its dark or light variant from vim.o.background
-    colorscheme = "token-ultra",
+    colorscheme = function()
+      vim.cmd.colorscheme(vim.o.background == "dark" and "gruvbox-material" or "token-ultra")
+    end,
   },
 }
