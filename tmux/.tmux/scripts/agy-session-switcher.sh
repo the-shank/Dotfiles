@@ -84,8 +84,8 @@ fi
 #
 # Check the current desktop color-scheme set by `tolight` / `todark` via gsettings
 # (falling back to nvim's options.lua if gsettings is unavailable).
-# In `gruvbox-material-dark-hard`, ANSI bright0 (color 8 / \033[90m) is #32302f,
-# which is nearly identical to the #1d2021 background. We use TrueColor
+# In gruvbox-material dark hard, ANSI bright0 (color 8 / \033[90m) is #504945,
+# which is low-contrast on the #1d2021 background. We use TrueColor
 # (\033[38;2;R;G;Bm) and explicit fzf `--color` palettes to guarantee legible
 # contrast in both light and dark themes.
 
@@ -127,18 +127,18 @@ if [[ "$AGY_THEME_MODE" == "light" ]]; then
 
 	FZF_THEME_COLORS="light,bg:#e6e7ed,fg:#343b59,bg+:#d6d8df,fg+:#1f2335:bold,hl:#8c4351:bold:underline,hl+:#8c4351:bold:underline,info:#6c7086,prompt:#2959aa,pointer:#8c4351,marker:#485e30,spinner:#8f5e15,header:#485e30,border:#9ca0b0,separator:#9ca0b0,preview-bg:#e6e7ed,preview-fg:#343b59"
 else
-	# Dark palette (matches gruvbox-material-dark-hard)
+	# Dark palette (matches gruvbox-material dark, hard background, mix foreground)
 	C_RESET=$'\033[0m'
 	C_BOLD=$'\033[1m'
-	C_MUTED=$'\033[38;2;146;131;116m'   # #928374 (gruvbox medium gray, visible on #1d2021)
-	C_PATH=$'\033[38;2;137;180;130m'    # #89b482 (gruvbox aqua)
-	C_TITLE=$'\033[1;38;2;212;190;152m' # #d4be98 (bold gruvbox fg)
-	C_TEXT=$'\033[38;2;212;190;152m'    # #d4be98 (gruvbox fg)
-	C_GREEN=$'\033[1;38;2;169;182;101m' # #a9b665 (gruvbox green)
-	C_YELLOW=$'\033[1;38;2;216;166;87m' # #d8a657 (gruvbox yellow)
-	C_BLUE=$'\033[1;38;2;125;174;163m'  # #7daea3 (gruvbox blue)
+	C_MUTED=$'\033[38;2;146;131;116m'   # #928374 (grey1, visible on #1d2021)
+	C_PATH=$'\033[38;2;139;186;127m'    # #8bba7f (aqua)
+	C_TITLE=$'\033[1;38;2;226;204;169m' # #e2cca9 (bold fg)
+	C_TEXT=$'\033[38;2;226;204;169m'    # #e2cca9 (fg)
+	C_GREEN=$'\033[1;38;2;176;184;70m'  # #b0b846 (green)
+	C_YELLOW=$'\033[1;38;2;233;177;67m' # #e9b143 (yellow)
+	C_BLUE=$'\033[1;38;2;128;170;158m'  # #80aa9e (blue)
 
-	FZF_THEME_COLORS="dark,bg:#1d2021,fg:#d4be98,bg+:#32302f,fg+:#ebdbb2:bold,hl:#d8a657:bold:underline,hl+:#ea6962:bold:underline,info:#928374,prompt:#7daea3,pointer:#ea6962,marker:#a9b665,spinner:#d8a657,header:#a9b665,border:#504945,separator:#504945,preview-bg:#1d2021,preview-fg:#d4be98"
+	FZF_THEME_COLORS="dark,bg:#1d2021,fg:#e2cca9,bg+:#32302f,fg+:#e2cca9:bold,hl:#e9b143:bold:underline,hl+:#f2594b:bold:underline,info:#928374,prompt:#80aa9e,pointer:#f2594b,marker:#b0b846,spinner:#e9b143,header:#b0b846,border:#504945,separator:#504945,preview-bg:#1d2021,preview-fg:#e2cca9"
 fi
 
 # ==============================================================================
