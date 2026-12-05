@@ -142,7 +142,7 @@ fi
 # tmux
 FILE=$HOME/dotfiles/tmux/.tmux.conf
 if [ -f "$FILE" ]; then
-  sed -i -e 's|source-file ~/.tmux/themes/.*\.tmux|source-file ~/.tmux/themes/token_ultra_dark.tmux|' "$FILE"
+  sed -i -e 's|source-file ~/.tmux/themes/.*\.tmux|source-file ~/.tmux/themes/gruvbox_material_dark_hard_mix.tmux|' "$FILE"
   if tmux info >/dev/null 2>&1; then
     tmux source-file "$FILE"
   fi
