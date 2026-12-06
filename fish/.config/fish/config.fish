@@ -568,10 +568,14 @@ setenv RUSTC_LOG_COLOR always
 
 if [ -d /evaldisk/shank/.rustup ]
     setenv RUSTUP_HOME /evaldisk/shank/.rustup
+else if [ -d /workdisk/shank/.rustup ]
+    setenv RUSTUP_HOME /workdisk/shank/.rustup
 end
 
 if [ -d /evaldisk/shank/.cargo ]
     setenv CARGO_HOME /evaldisk/shank/.cargo
+else if [ -d /workdisk/shank/.cargo ]
+    setenv CARGO_HOME /workdisk/shank/.cargo
 end
 
 if test -n "$CARGO_HOME"
