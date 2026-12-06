@@ -4,6 +4,7 @@
 - Prefer standard command-line tools (`ripgrep`, `fd`, `jq`, `sed`, `awk`, `cut`, `sort`, `uniq`, `xargs`) over writing ad-hoc Python scripts for file inspection, text searches, and JSON extraction. Write a Python script only when the logic genuinely requires multiline data structures, complex parsing, or calculations that shell utilities cannot express cleanly.
 - Use `tmp/` (project-local) for intermediate files and comparison artifacts, not `/tmp`. This keeps outputs discoverable and project-scoped, and avoids requesting permissions for `/tmp`.
 - `agy` saves `~/.gemini/antigravity-cli/settings.json` atomically (`rename()`), which replaces the GNU Stow file symlink with a regular file; sync changes between `~/.gemini/antigravity-cli/settings.json` and `~/dotfiles/agentic/.gemini/antigravity-cli/settings.json` and re-run `stow --no-folding --restow agentic` when updating `agy` settings.
+- In non-login `bash` subshells (e.g., agent tool calls when `agy` wasn't launched from `fish`), if `nix` or `cargo` is missing from `PATH`: source `/nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh` (or prepend `/nix/var/nix/profiles/default/bin` and `$HOME/.nix-profile/bin` to `PATH`), set `RUSTUP_HOME` and `CARGO_HOME` (under `/evaldisk/shank` or `/workdisk/shank` if present, otherwise `$HOME/.rustup` and `$HOME/.cargo`), and add `$CARGO_HOME/bin` to `PATH`.
 
 ## Behavior
 
