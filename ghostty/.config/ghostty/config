@@ -68,8 +68,8 @@ font-size = 11
 # font-family = Iosvmata SemiBold
 # adjust-cell-height = 15%
 
-font-family = OpenMono Kinky SemiCondensed Medium
-# font-family = OpenMono Kinky SemiCondensed SemiBold
+font-family = OpenMono Kinky Condensed
+# font-family = OpenMono Kinky Condensed Medium
 
 # font-family = Pragmasevka
 # font-family = Pragmasevka SemiBold
