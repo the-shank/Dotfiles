@@ -62,10 +62,14 @@ font-size = 11
 # font-family = Recursive Medium
 # font-family = Ioskeley Mono Medium
 # font-family = Ioskeley Mono Semibold
+# font-family = Geist Mono Medium
 
-# font-family = Iosvmata Nerd Font Medium
-font-family = Iosvmata Nerd Font SemiBold
-adjust-cell-height = 15%
+# font-family = Iosvmata Medium
+# font-family = Iosvmata SemiBold
+# adjust-cell-height = 15%
+
+font-family = OpenMono Kinky SemiCondensed Medium
+# font-family = OpenMono Kinky SemiCondensed SemiBold
 
 # font-family = Pragmasevka
 # font-family = Pragmasevka SemiBold
