@@ -100,6 +100,9 @@
       "command(which)",
       "read_file(/home/common/aunor-ws)",
       "read_file(/home/common/data)",
+      "read_file(/nix)",
+      "read_file(/workdisk/shank/.rustup)",
+      "write_file(/workdisk/shank/.cargo)",
       "read_url(antigravity.google)",
       "read_url(docs.jj-vcs.dev)",
       "read_url(github.com)",
@@ -132,6 +135,7 @@
     "/workdisk/shank/tianoshield-ws/uefi-rs-shank",
     "/home/shank/code/learning/rust-mastering-unsafe",
     "/home/shank/code/tmp/Iosvmata",
-    "/home/shank/code/research/aunor-ws/Aunor"
+    "/home/shank/code/research/aunor-ws/Aunor",
+    "/workdisk/shank/aunor-ws/Aunor"
   ]
 }
