@@ -409,7 +409,7 @@ binds {
     // Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
     Alt+Space hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
     // Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
-    Mod+Shift+X hotkey-overlay-title="Lock the Screen: gtklock" { spawn "gtklock"; }
+    Mod+Shift+X hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
 
     // file-manager
     Mod+Shift+Return { spawn "thunar"; }
@@ -711,7 +711,7 @@ binds {
 // See the binds section below for more spawn examples.
 
 // lock when closing lid
-spawn-at-startup "swayidle" "-w" "before-sleep" "pgrep -x gtklock || gtklock -d" "lock" "pgrep -x gtklock || gtklock -d"
+spawn-at-startup "swayidle" "-w" "before-sleep" "pgrep -x swaylock || swaylock -f" "lock" "pgrep -x swaylock || swaylock -f"
 
 // wallpaper
 spawn-at-startup "awww-daemon"

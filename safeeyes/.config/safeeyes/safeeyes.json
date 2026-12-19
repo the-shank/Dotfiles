@@ -82,7 +82,7 @@
             "enabled": true,
             "id": "screensaver",
             "settings": {
-                "command": "gtklock",
+                "command": "swaylock",
                 "min_seconds": 9999
             },
             "version": "0.0.2"
