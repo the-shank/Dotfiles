@@ -525,8 +525,6 @@ if type -q ssh-agent
 end
 
 # user paths (lowest-to-highest priority; each fish_add_path --path prepends)
-fish_add_path --path $HOME/Applications/AntigravityIDE/
-fish_add_path --path $HOME/Applications/Antigravity-x64/
 fish_add_path --path /opt/cuda/bin
 fish_add_path --path $HOME/code/applications/codeql-home/codeql
 # fish_add_path --path /usr/lib/llvm-13/bin
