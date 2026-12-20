@@ -129,9 +129,10 @@ fi
 # ghostty
 FILE=$HOME/dotfiles/ghostty/.config/ghostty/config
 if [ -f $FILE ]; then
-  # font
-  sed -i -E 's/^# (font-family = OpenMono Kinky SemiCondensed Medium)/\1/' "$FILE"
-  sed -i -E 's/^(font-family = OpenMono Kinky SemiCondensed SemiBold)/# \1/' "$FILE"
+  # font: toggle between the Medium and SemiBold cuts of whichever family is active
+  FONT=$(sed -nE 's/^font-family = (.*) (Medium|SemiBold)$/\1/p' "$FILE")
+  sed -i -E "s/^(font-family = $FONT SemiBold)$/# \1/" "$FILE"
+  sed -i -E "s/^# (font-family = $FONT Medium)$/\1/" "$FILE"
   # The theme follows the desktop color-scheme on its own, but the font change
   # needs a config reload. Ghostty reloads on SIGUSR2 (default action kills a
   # Ghostty that is still in its first ~0.15s of startup).
