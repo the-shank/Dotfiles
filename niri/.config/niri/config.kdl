@@ -510,6 +510,7 @@ binds {
     Mod+I              { focus-workspace-up; }
     Mod+Ctrl+Page_Down { move-column-to-workspace-down; }
     Mod+Ctrl+Page_Up   { move-column-to-workspace-up; }
+    Alt+Shift+J { spawn "~/.config/niri/scripts/move_window_to_new_workspace_below.sh"; }
     // Mod+Ctrl+U         { move-column-to-workspace-down; }
     Mod+Shift+J         { move-column-to-workspace-down; }
     // Mod+Ctrl+I         { move-column-to-workspace-up; }
