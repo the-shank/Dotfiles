@@ -696,10 +696,7 @@ binds {
     Mod+Shift+Semicolon { spawn "makoctl" "restore"; }
 
     // Alt-tab to switch to previous workspace
-    Alt+Tab { focus-workspace-previous; }
-
-    // window switcher
-    Mod+Tab { spawn "~/.config/niri/scripts/window_switcher.sh"; }
+    // Alt+Tab { focus-workspace-previous; }
 
     // wdisplays
     Mod+M { spawn "wdisplays"; }
