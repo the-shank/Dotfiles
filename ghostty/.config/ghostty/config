@@ -70,10 +70,8 @@ font-size = 11
 
 font-family = OpenMono Condensed Medium
 # font-family = OpenMono Condensed SemiBold
-font-feature = cv01
-font-feature = cv02
-font-feature = cv03
-font-feature = cv04
+font-family = OpenMono SemiCondensed Medium
+# font-family = OpenMono SemiCondensed SemiBold
 
 # font-family = Pragmasevka
 # font-family = Pragmasevka SemiBold
